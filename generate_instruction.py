@@ -53,7 +53,7 @@ def post_process_gpt3_response(num_prompt_instructions, response):
             continue
         idx += num_prompt_instructions + 1
         splitted_data = re.split(f"{idx}\.\s+(Instruction|Input|Output):", inst)
-        if len(splitted_data) != 7:
+        if len(splitted_data) != 7 or splitted_data[1::2] != ["Instruction", "Input", "Output"]:
             continue
         else:
             inst = splitted_data[2].strip()
